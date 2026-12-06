@@ -1,7 +1,7 @@
 {
   "env": {
     "SUDO_ASKPASS": "/home/quantumvik/.local/bin/claude-askpass",
-    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "0"
   },
   "attribution": {
     "commit": "",
@@ -19,7 +19,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "sonnet",
   "hooks": {
     "Notification": [
       {
@@ -164,11 +164,12 @@
   "editorMode": "normal",
   "preferredNotifChannel": "terminal_bell",
   "autoCompactEnabled": false,
+  "switchModelsOnFlag": false,
   "autoScrollEnabled": true,
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
   "voiceEnabled": true,
-  "switchModelsOnFlag": false
+  "advisorModel": "opus"
 }
