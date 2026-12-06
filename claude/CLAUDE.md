@@ -118,3 +118,22 @@ exists and how its structure and design decisions came about, so I can explain a
 only ship it. Say in one line why you're starting it, and skip it if I decline or I'm in the middle of something
 urgent. Point it at the repo we worked in (`/rederive <path>`), and let it run its own flow: it never explains the
 answer, and it writes only to that repo's `.rederive/`, which stays out of commits.
+
+## A second machine with a GPU: my home Proxmox server
+
+Besides this laptop, I have a **home Proxmox server with an NVIDIA GTX 1650 (4 GB)**. Use it for GPU work and to
+take heavy jobs off the laptop, whose CPU and RAM are usually busy.
+
+- **LXC 105 `render`, `192.168.1.50`:** reach it with `ssh raea-render` (user `raea`, key `~/.ssh/raea_render`,
+  already in `~/.ssh/config`). raea renders go there through `~/.local/bin/raea-remote` (rsyncs the project, renders,
+  copies the output back; about 2.5x faster than the laptop).
+- **GPU voice server (Chatterbox), `http://192.168.1.49:8000`:** Cutroom's "Local GPU voice" uses it
+  (`VOICE_SERVER_URL`). It shares the same 4 GB GPU with raea, so don't run both at full load at once.
+- **Home network only:** it's on my home Wi-Fi (`192.168.1.x`), not on Tailscale, so it's unreachable when I'm away
+  or when it's switched off. Check first: `ping -c1 -W2 192.168.1.50` and
+  `ssh -o ConnectTimeout=5 raea-render 'nproc; free -g; nvidia-smi --query-gpu=name,memory.used,utilization.gpu
+  --format=csv'`. If it's down, tell me and run the work on the laptop instead (at low priority) rather than waiting.
+- **Good fits:** GPU work (renders, embeddings, voice, model inference) and long CPU-heavy jobs (big test suites,
+  benchmarks) that would otherwise slow the laptop. Copy the inputs over and the results back; don't leave work
+  only on the server.
+- **Ask me before** installing packages, changing the container's system setup, or touching the Proxmox host itself.
