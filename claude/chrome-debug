@@ -1,0 +1,23 @@
+#!/bin/bash
+# Start (or reuse) a separate Chrome that chrome-devtools-mcp connects to on 127.0.0.1:9222.
+# Launched through Hyprland: a Chrome started from Claude Code's shell inherits RLIMIT_RTTIME=0 and the kernel kills it
+# after about 50 s. It has its own profile (Chrome refuses remote debugging on the default one), so your normal Chrome,
+# tabs and logins are never exposed. `chrome-debug stop` closes it.
+set -euo pipefail
+PORT=9222
+PROFILE="$HOME/.cache/chrome-devtools-mcp/profile"
+up() { curl -sf "http://127.0.0.1:$PORT/json/version" >/dev/null; }
+
+if [ "${1:-start}" = stop ]; then
+  pkill -f -- "--user-data-dir=$PROFILE" && echo "debug Chrome stopped" || echo "debug Chrome was not running"
+  exit 0
+fi
+if up; then echo "debug Chrome already running on 127.0.0.1:$PORT"; exit 0; fi
+mkdir -p "$PROFILE"
+hyprctl dispatch "hl.dsp.exec_cmd(\"uwsm-app -- google-chrome-stable --remote-debugging-port=$PORT --user-data-dir=$PROFILE --no-first-run --no-default-browser-check\")" >/dev/null
+for _ in $(seq 1 30); do
+  if up; then echo "debug Chrome ready on 127.0.0.1:$PORT"; exit 0; fi
+  sleep 0.5
+done
+echo "debug Chrome did not start on 127.0.0.1:$PORT" >&2
+exit 1
