@@ -33,3 +33,21 @@ if [[ -n $KITTY_WINDOW_ID || $TERM == xterm-kitty || $TERM_PROGRAM == kitty ]]; 
 else
   alias rg='rg --hyperlink-format=default'   # plain file://host/path elsewhere (GNOME Terminal, VS Code)
 fi
+
+# Neovim with VS Code's look: the Minecraft font (Monocraft) on solid black. A terminal has one font per window, so this
+# switches the whole kitty window while Neovim is open and switches it back on exit. Inside tmux every pane would change,
+# so there `nvim` keeps the normal font and `mvim` opens a separate kitty window instead. Programs that start nvim
+# themselves, like git, are not affected.
+_mc_look=(-o font_family=Monocraft -o font_size=10 -o background=#000000 -o background_opacity=1)
+mvim() { kitty --detach --class mvim -d "$PWD" $_mc_look nvim "$@" }
+nvim() {
+  if [[ -z $KITTY_LISTEN_ON || -n $TMUX || -n $NVIM || ! -t 0 || ! -t 1 ]]; then command nvim "$@"; return; fi
+  {
+    kitten @ load-config $_mc_look
+    command nvim "$@"
+  } always {
+    kitten @ load-config --ignore-overrides
+  }
+}
+# `nv` opens the current folder; `nv file` opens that file.
+nv() { nvim "${@:-.}" }

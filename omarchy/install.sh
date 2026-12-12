@@ -207,6 +207,9 @@ step_configs() {
     while read -r extension; do cursor --install-extension "$extension" >/dev/null; done < "$REPO/cursor/extensions.txt"
   fi
 
+  log "Neovim: LazyVim config (plugins install on first start, versions pinned in lazy-lock.json)"
+  link "$REPO/nvim" "$HOME/.config/nvim"
+
   log "tmux: this repo's config replaces Omarchy's"
   # tmux reads ~/.tmux.conf AND ~/.config/tmux/tmux.conf when both exist, so Omarchy's file (Ctrl+Space prefix,
   # its own splits and status bar) would be applied on top of this one. Re-run this step if an update restores it.
