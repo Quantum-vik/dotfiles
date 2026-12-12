@@ -9,7 +9,8 @@
 
 -- Auto-save, like VS Code's "files.autoSave": one second after the last change outside insert mode, and on leaving the
 -- file or the window. It never overwrites a file that changed on disk since it was read here (Claude and git edit the
--- same repos): it warns once and leaves the choice to you. <leader>uv turns it off and on.
+-- same repos): it warns once and leaves the choice to you. <leader>uv turns it off and on (keymaps.lua: with a
+-- file or folder argument this file loads before Snacks exists).
 vim.g.autosave = true
 local autosave = vim.api.nvim_create_augroup("autosave", { clear = true })
 
@@ -49,8 +50,3 @@ vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost" }, {
   group = autosave,
   callback = function(ev) vim.schedule(function() save(ev.buf) end) end,
 })
-Snacks.toggle({
-  name = "Auto Save",
-  get = function() return vim.g.autosave end,
-  set = function(on) vim.g.autosave = on end,
-}):map("<leader>uv")
