@@ -197,6 +197,7 @@ step_configs() {
   link "$DOT/kitty/kitty.conf"   "$HOME/.config/kitty/kitty.conf"
   link "$DOT/kitty/open-actions.conf" "$HOME/.config/kitty/open-actions.conf"
   link "$DOT/kitty/kitty-open-clicked-word" "$HOME/.local/bin/kitty-open-clicked-word"
+  link "$DOT/kitty/ctrl_click.py" "$HOME/.config/kitty/ctrl_click.py"
   for f in settings.json keybindings.json statusline.sh CLAUDE.md; do link "$REPO/claude/$f" "$HOME/.claude/$f"; done
   link "$REPO/claude/claude-session-name" "$HOME/.local/bin/claude-session-name"
   link "$REPO/claude/chrome-debug" "$HOME/.local/bin/chrome-debug"

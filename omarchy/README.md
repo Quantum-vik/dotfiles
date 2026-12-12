@@ -110,6 +110,7 @@ Ctrl+click opens whatever is under the cursor, in the program that suits it:
 | A directory | VS Code, as a folder |
 | `#41` | That issue or PR on GitHub, through `gh browse` |
 | `https://…` | Chrome |
+| Anything in Neovim | Its definition, or the link, inside Neovim (`kitty/ctrl_click.py` passes the click on) |
 
 A terminal only receives characters, so a path is not a link unless the program marked it as one (an OSC 8
 hyperlink), and Claude Code marks nothing: the hyperlinks it used to emit for file paths have been missing since

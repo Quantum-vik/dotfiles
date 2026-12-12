@@ -37,3 +37,17 @@ vim.keymap.set("n", "<leader>gw", function()
     if dir then Snacks.lazygit({ cwd = dir }) end
   end)
 end, { desc = "Lazygit (pick repo/worktree)" })
+
+-- Ctrl+click: go to the definition, or open the link, under the mouse (Ctrl+O goes back). kitty passes the click on to
+-- Neovim in omarchy/kitty/ctrl_click.py.
+vim.keymap.set({ "n", "i" }, "<C-LeftMouse>", function()
+  local mouse = vim.fn.getmousepos()
+  if mouse.winid == 0 or mouse.line == 0 or vim.bo[vim.api.nvim_win_get_buf(mouse.winid)].buftype ~= "" then return end
+  vim.cmd.stopinsert()
+  vim.schedule(function()
+    vim.api.nvim_set_current_win(mouse.winid)
+    vim.api.nvim_win_set_cursor(mouse.winid, { mouse.line, math.max(mouse.column - 1, 0) })
+    local url = vim.fn.expand("<cWORD>"):match("https?://[^%s\"'<>%)%]]+")
+    if url then vim.ui.open(url) else vim.api.nvim_feedkeys("gd", "m", false) end
+  end)
+end, { desc = "Go to definition (Ctrl+click)" })
