@@ -1,6 +1,5 @@
 -- Neovim looks like VS Code's "Hyper" theme (One Dark Pro's vivid colours on black), whatever the Omarchy theme is.
--- The Minecraft font can't be set from here: a terminal has one font per window. `mvim` opens Neovim in a kitty
--- window with Monocraft (~/dotfiles/linux/shell/aliases.zsh).
+-- The font is the terminal's; `mvim` (~/dotfiles/linux/shell/aliases.zsh) opens Neovim in the Minecraft font.
 -- This file replaced a link to the active Omarchy theme; to follow Omarchy again:
 --   ln -sf ../../../../.local/state/omarchy/current/theme/neovim.lua ~/.config/nvim/lua/plugins/theme.lua
 -- Previous theme: catppuccin/nvim with colorscheme "catppuccin-macchiato".
@@ -13,7 +12,10 @@ return {
       vim.lsp.semantic_tokens.enable(false) -- Hyper colours by syntax only, not by the language server
       -- plugin/after/transparency.lua clears CursorLine at startup; VS Code shows the current line
       vim.api.nvim_create_autocmd("VimEnter", {
-        callback = function() vim.api.nvim_set_hl(0, "CursorLine", { bg = "#1c1f26" }) end,
+        callback = function()
+          vim.api.nvim_set_hl(0, "CursorLine", { bg = "#1c1f26" })
+          vim.api.nvim_set_hl(0, "NeoTreeCursorLine", { bg = "#2c313a", bold = true }) -- the open file in the file tree
+        end,
       })
     end,
     opts = {

@@ -24,18 +24,22 @@ local function show_in_insert_mode()
 end
 
 return {
-  "lewis6991/gitsigns.nvim",
-  opts = {
-    current_line_blame = true,
-    current_line_blame_opts = { delay = 300, ignore_whitespace = true },
-    current_line_blame_formatter = "      <author>, <author_time:%R> • <summary>",
-    current_line_blame_formatter_nc = "      You • Uncommitted changes",
+  {
+    "lewis6991/gitsigns.nvim",
+    opts = {
+      current_line_blame = true,
+      current_line_blame_opts = { delay = 300, ignore_whitespace = true },
+      current_line_blame_formatter = "      <author>, <author_time:%R> • <summary>",
+      current_line_blame_formatter_nc = "      You • Uncommitted changes",
+    },
+    config = function(_, opts)
+      require("gitsigns").setup(opts)
+      pcall(show_in_insert_mode)
+    end,
+    keys = {
+      { "<leader>uB", "<cmd>Gitsigns toggle_current_line_blame<cr>", desc = "Toggle Line Blame (GitLens)" },
+    },
   },
-  config = function(_, opts)
-    require("gitsigns").setup(opts)
-    pcall(show_in_insert_mode)
-  end,
-  keys = {
-    { "<leader>uB", "<cmd>Gitsigns toggle_current_line_blame<cr>", desc = "Toggle Line Blame (GitLens)" },
-  },
+  -- lazygit fills all of Neovim instead of a floating box: long branch names and diffs need the width (0 = full size)
+  { "folke/snacks.nvim", opts = { lazygit = { win = { width = 0, height = 0 } } } },
 }
