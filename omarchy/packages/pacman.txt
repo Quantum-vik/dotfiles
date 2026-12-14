@@ -58,9 +58,7 @@ dnsmasq
 edk2-ovmf
 swtpm
 
-# Apps added on top of Omarchy's defaults (omarchy repo: 1password, brave, claude-code, cursor)
-1password
-1password-cli
+# Apps added on top of Omarchy's defaults (omarchy repo: brave, claude-code, cursor)
 brave-bin
 claude-code
 cursor-bin
